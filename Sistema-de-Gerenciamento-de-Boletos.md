@@ -1,5 +1,3 @@
-# Sistema de Gerenciamento de Boletos
-
 # Projeto Controle Boletos
 
 ## 1. Visão Geral
