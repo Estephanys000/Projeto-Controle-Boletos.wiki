@@ -161,12 +161,29 @@ Este caso de uso permite que um Gerente autenticado substitua o arquivo de um do
 
 ***
 
-### 7. Modelo de Caso de Uso
+### 7. Casos de Uso Resumidos:
+
+* **UC01 – Fazer Upload de Documento**
+O gerente autenticado pode enviar documentos nos formatos .pdf, .docx ou .txt para o sistema, que serão armazenados no servidor e registrados no log.
+* **UC02 – Fazer Download de Documento**
+Usuários do setor financeiro e gerentes podem visualizar a lista de documentos disponíveis e realizar o download de qualquer arquivo.
+* **UC03 – Buscar Documento**
+Usuários podem localizar documentos por filtros como data de vencimento, data de upload, nome do fornecedor, nome do gerente responsável e status (pago/pendente).
+* **UC04 – Substituir Documento**
+O gerente autenticado pode substituir um documento já existente por uma nova versão, mantendo o histórico e atualizando os registros de log.
+* **UC05 – Excluir Documento**
+O gerente autenticado pode remover documentos do sistema, sendo a ação registrada no log.
+* **UC06 – Registrar Ação (Log)**
+Todas as ações importantes realizadas pelos usuários (upload, download, exclusão, substituição, login, falha de login) são registradas automaticamente no sistema, com nome do usuário, data e hora.
+
+***
+
+### 8. Modelo de Caso de Uso
 Abaixo temos o modelo de caso de uso do projeto, respeitando as regras de negócio e requisitos funcionais impostos pelogrupo
 
 ![1000003381](https://github.com/user-attachments/assets/c05fda85-217c-4c82-995b-742dcd90a66a)
 
-**7.1 Código do plantuml**
+**8.1 Código do plantuml**
 
 ```plantuml
 @startuml
@@ -219,9 +236,9 @@ UC5 ..> UC6 : <<include>>
 
 ***
 
-8. Prototipação do sistema
+9. Prototipação do sistema
 
-8.1 - Página de login
+9.1 - Página de login
 ![1000003384](https://github.com/user-attachments/assets/1c0187aa-5620-40ff-9bbc-3f6039a79c27)
 
 8.2 - Página inicial
