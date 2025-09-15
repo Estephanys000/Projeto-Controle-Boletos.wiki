@@ -123,18 +123,21 @@ Este caso de uso permite que um Gerente autenticado substitua o arquivo de um do
   1. O sistema não realiza nenhuma alteração no documento original.
   2. O sistema exibe uma mensagem de erro informando o motivo da falha.
 
-### 6.5. Fluxo Principal (Caminho Feliz)
-1. O Gerente inicia a ação de "Substituir" em um documento específico na lista de documentos (apartir da tela de busca/listagem).
-2. O sistema exibe uma interface para a substituição, mostrando os detalhes do documento atual esolicitando o novo arquivo.
-3. O Gerente seleciona o novo arquivo em seu computador local.
-4. O sistema valida o formato do novo arquivo (aceitando apenas .pdf, .docx, .txt), conforme o RF1.
-5. O sistema faz o upload do novo arquivo para um local temporário no servidor.
-6. O sistema substitui o arquivo antigo do documento pelo novo arquivo no diretório final dearmazenamento.
-7. O sistema atualiza no banco de dados a referência para o novo nome/caminho do arquivo e adt_upload do registro do documento.
-8. O sistema cria um registro de log (conforme RF5) com os seguintes dados: nm_usuario (doGerente), dt_hora (atual), acao ("Substituição"), id_documento.
-9. O sistema exibe a mensagem "Documento substituído com sucesso!" ao usuário (Gerente).
+### 6.5. Fluxo Principal (Caminho Feliz) 
 
-### 6.6. Fluxos Alternativos e de Exceção
+1. O Gerente inicia a ação de "Substituir" em um documento específico na lista de documentos.
+
+2. O sistema exibe a interface para substituição, mostrando os detalhes do documento atual e solicitando o novo arquivo.
+
+3. O Gerente seleciona o novo arquivo em seu computador.
+
+4. O sistema valida o formato do arquivo.
+
+5. O sistema substitui o documento anterior pelo novo.
+
+6. O sistema confirma a substituição exibindo a mensagem: "Documento substituído com sucesso!".
+
+### 6.6. Fluxos de Exceções e Alternativo
 
 * 6A. Arquivo em formato inválido:
 * No passo 4 do Fluxo Principal, se o Gerente selecionar um arquivo com formato não permitido(ex: .jpg, .zip):
@@ -162,87 +165,66 @@ Este caso de uso permite que um Gerente autenticado substitua o arquivo de um do
 ***
 
 ### 7. Casos de Uso Resumidos:
-
-* **UC01 – Fazer Upload de Documento**
-O gerente autenticado pode enviar documentos nos formatos .pdf, .docx ou .txt para o sistema, que serão armazenados no servidor e registrados no log.
-* **UC02 – Fazer Download de Documento**
-Usuários do setor financeiro e gerentes podem visualizar a lista de documentos disponíveis e realizar o download de qualquer arquivo.
-* **UC03 – Buscar Documento**
-Usuários podem localizar documentos por filtros como data de vencimento, data de upload, nome do fornecedor, nome do gerente responsável e status (pago/pendente).
-* **UC04 – Substituir Documento**
-O gerente autenticado pode substituir um documento já existente por uma nova versão, mantendo o histórico e atualizando os registros de log.
-* **UC05 – Excluir Documento**
-O gerente autenticado pode remover documentos do sistema, sendo a ação registrada no log.
-* **UC06 – Registrar Ação (Log)**
-Todas as ações importantes realizadas pelos usuários (upload, download, exclusão, substituição, login, falha de login) são registradas automaticamente no sistema, com nome do usuário, data e hora.
-
+O gerente autenticado pode enviar documentos (.pdf, .docx ou .txt) para o sistema, que os armazena no servidor e registra a ação no log; usuários do setor financeiro e gerentes podem visualizar a lista de documentos disponíveis e solicitar o download, sendo a ação registrada no log; usuários também podem buscar documentos por data de vencimento, data de upload, nome do fornecedor, gerente responsável ou status, e o sistema apresenta os arquivos correspondentes; o gerente pode substituir um documento existente, mantendo o histórico e atualizando o log, ou excluir documentos, com a ação registrada;
 ***
 
 ### 8. Modelo de Caso de Uso
 Abaixo temos o modelo de caso de uso do projeto, respeitando as regras de negócio e requisitos funcionais impostos pelogrupo
 
-![1000003381](https://github.com/user-attachments/assets/c05fda85-217c-4c82-995b-742dcd90a66a)
+![1000015871](https://github.com/user-attachments/assets/02105ee8-09fc-4bb8-8a2c-483d3e70554b)
+
 
 **8.1 Código do plantuml**
 
 ```plantuml
-@startuml
-' Estilo do diagrama
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
-left to right direction
+*Código do plantuml*
 
-' Atores baseados no Público-Alvo
+@startuml
+left to right direction
 actor "Usuário (Setor Financeiro)" as Usuario
 actor "Gerente" as Gerente
 
-' Limites do sistema
+Usuario <|-- Gerente
+
 rectangle "Sistema de Gerenciamento de Boletos" {
-
-' Casos de uso do Usuário (Setor Financeiro)
-usecase "Fazer Download de Documento" as UC3
-usecase "Buscar Documento" as UC7
-
-' Casos de uso exclusivos do Gerente
-usecase "Fazer Upload de Documento" as UC2
-usecase "Substituir Documento" as UC4
-usecase "Excluir Documento" as UC5
-
-' Caso de uso interno
-usecase "Registrar Ação (Log)" as UC6
+    usecase "Fazer Download de Documento" as UC_Download
+    usecase "Buscar Documento" as UC_Buscar
+    usecase "Fazer Upload de Documento" as UC_Upload
+    usecase "Substituir Documento" as UC_Substituir
+    usecase "Excluir Documento" as UC_Excluir
+    usecase "Registrar Ação (Log)" as UC_Log
 }
 
-' Relação de herança: Gerente é um tipo de Usuário com mais permissões
-Gerente --|> Usuario
+Usuario --> UC_Download
+Usuario --> UC_Buscar
+Gerente --> UC_Upload
+Gerente --> UC_Substituir
+Gerente --> UC_Excluir
 
-' Associações do Usuário (Setor Financeiro)
-Usuario -- UC3
-Usuario -- UC7
-
-' Associações exclusivas do Gerente
-Gerente -- UC2
-Gerente -- UC4
-Gerente -- UC5
-
-' Relações de inclusão: ações que sempre geram um log
-
-UC2 ..> UC6 : <<include>>
-UC3 ..> UC6 : <<include>>
-UC4 ..> UC6 : <<include>>
-UC5 ..> UC6 : <<include>>
+UC_Download .> UC_Log : <<include>>
+UC_Upload .> UC_Log : <<include>>
+UC_Substituir .> UC_Log : <<include>>
+UC_Excluir .> UC_Log : <<include>>
 
 @enduml
 ```
 
 ***
 
-## 9. Prototipação do sistema
+## 9. Modelo de Domínio 
+<img width="1694" height="700" alt="1000015904" src="https://github.com/user-attachments/assets/c5140c8d-18bb-4e32-bd4c-30fc5b030c87" />
 
-### 9.1 - Página de login
+
+
+***
+
+## 10. Prototipação do sistema
+
+### 10.1 - Página de login
 ![1000003384](https://github.com/user-attachments/assets/1c0187aa-5620-40ff-9bbc-3f6039a79c27)
 
-### 8.2 - Página inicial
+### 10.2 - Página inicial
 ![1000003387](https://github.com/user-attachments/assets/2b57352c-b6b7-45cf-b255-95f45c4048e4)
 
-### 8.3 - Menu Modal
+### 10.3 - Menu Modal
 ![1000003389](https://github.com/user-attachments/assets/636ae581-eb34-49c4-8073-a0b97af5f325)
