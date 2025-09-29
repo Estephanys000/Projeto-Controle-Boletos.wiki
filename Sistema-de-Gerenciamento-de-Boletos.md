@@ -37,83 +37,108 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
 
 ***
 
-* RF1 - Gerenciamento de Documentos (Upload):
-  * O sistema deve permitir que um usuário com permissão de “Gerente” autenticado selecione e faça oupload de um ou mais arquivos.
-  * O sistema deve aceitar apenas arquivos nos formatos `.pdf, .docx, .txt.`
-  * O sistema deve armazenar o arquivo em um diretório no servidor.
-* RF2 - Gerenciamento de Documentos (Download):
-  * O sistema deve exibir uma lista de todos os documentos disponíveis.
-  * O sistema deve permitir que um usuário selecione um documento e inicie o download.
-* RF3 - Gerenciamento de Documentos (Edição/Substituição):
-  * O sistema deve permitir que os usuários com permissão de "Gerente" substituam um documentoexistente por um novo arquivo.
-  * A substituição deve manter o registro original do documento, mas com o novo arquivo e uma nova datade upload.
-* RF4 - Gerenciamento de Documentos (Exclusão):
-  * O sistema deve permitir que os usuários com permissão de "Gerente" apaguem um documento.
-  * A exclusão deve remover o arquivo do diretório do servidor.
-* RF5 - Log de Atividades:
-  * O sistema deve registrar o nome do usuário, a data, a hora e a ação realizada (upload, download, exclusãoou substituição) para cada documento.
-  * O sistema deve armazenar essas informações no banco de dados.
-* RF6 - Funcionalidade de Busca:
-  * O sistema deve fornecer um campo de busca para que os usuários possam encontrar documentos.
-  * A busca deve permitir filtros por data de vencimento, data de upload, nome do fornecedor, nome dogerente e status (pago/pendente).
+**UC01: Fazer Upload de Documento**
+* **Ator:** Gerente.
+* **Descrição:** O Gerente, após autenticado, pode selecionar um ou mais arquivos em formato .pdf, .docx ou .txt e enviá-los para o sistema. O sistema armazena o arquivo no servidor e registra a ação.
+* **Pós-condição:** O arquivo é salvo no diretório do servidor e um registro de log de "Upload" é criado.
+
+**UC02: Fazer Download de Documento**
+* **Ator:** Gerente, Usuário do Financeiro.
+* **Descrição:** Um usuário autenticado pode visualizar a lista de documentos disponíveis e baixar qualquer um deles para sua máquina local.
+* **Pós-condição:** O arquivo é transferido para o usuário e um registro de log de "Download" é criado.
+
+**UC03: Substituir Documento**
+* **Ator:** Gerente.
+* **Descrição:** O Gerente pode substituir um arquivo existente por uma nova versão. O sistema atualiza o arquivo e a data de modificação, mantendo o histórico do registro.
+* **Pós-condição:** O arquivo antigo é substituído pelo novo, a data de upload é atualizada e um registro de log de "Substituição" é criado.
+
+**UC04: Excluir Documento**
+* **Ator:** Gerente.
+* **Descrição:** O Gerente pode remover permanentemente um documento do sistema.
+* **Pós-condição:** O arquivo é removido do diretório do servidor e um registro de log de "Exclusão" é criado.
+
+**UC05: Buscar Documentos**
+* **Ator:** Gerente, Usuário do Financeiro.
+* **Descrição:** O usuário pode procurar documentos utilizando filtros como data de vencimento, data de upload, nome do fornecedor, nome do gerente e status (pago/pendente).
+* **Pós-condição:** O sistema exibe uma lista de documentos que correspondem aos critérios de busca.
+
+**UC06: Autenticar Usuário**
+* **Ator:** Gerente, Usuário do Financeiro.
+* **Descrição:** O usuário insere suas credenciais (login e senha) para acessar o sistema. O sistema valida as informações e concede acesso com base no seu nível de permissão.
+* **Pós-condição:** O usuário obtém acesso às funcionalidades permitidas para seu perfil.
+
+**UC07: Log de Atividades**
+* **Ator:** Gerente, Usuário do Financeiro.
+* **Descrição:** O sistema deve registrar o nome do usuário, a data, a hora e a ação realizada (upload, download, exclusão substituição) para cada documento.
+* **Pós-condição:** O sistema deve armazenar essas informações no banco de dados.
 
 ## Requisitos não Funcionais (RNFs)
 
 ***
 ### 1. Requisitos de Usabilidade
-* **RNF1.1 - Interface Intuitiva:** A interface do usuário (UI) deve ser limpa, clara e fácil de navegar, permitindo que osusuários realizem tarefas como upload e download de arquivos com o mínimo de cliques e sem a necessidade detreinamento extensivo.
-* **RNF1.2 - Mensagens de Erro Claras:** Em caso de falha (por exemplo, upload de arquivo com formato incorreto oucredenciais de login inválidas), o sistema deve exibir mensagens de erro informativas e amigáveis, orientando ousuário sobre como corrigir o problema.
-* **RNF1.3 - Consistência Visual:** A UI deve manter um padrão visual consistente em todas as páginas, incluindotipografia, cores e layout de elementos.
+* **RNF1.1 - Interface Intuitiva:** A interface deve ser clara e de fácil navegação, permitindo que as tarefas principais sejam executadas com o mínimo de cliques.
+* **RNF1.2 - Mensagens de Erro Claras:** O sistema deve fornecer feedback informativo e amigável em caso de erros, orientando o usuário na correção.
+* **RNF1.3 - Consistência Visual:** Todos os elementos da interface (cores, fontes, layout) devem seguir um padrão consistente em todas as telas.
 
 ***
 
 ### 2. Requisitos de Desempenho
-* **RNF2.1 - Tempo de Resposta:** O tempo de resposta para a maioria das ações do usuário (login, exibição da lista dedocumentos, busca) não deve exceder 2 segundos, mesmo com múltiplos usuários acessando o sistemasimultaneamente.
-* **RNF2.2 - Velocidade de Upload/Download:** O tempo de upload e download de arquivos de até 10 MB deve serotimizado para ser rápido, idealmente em menos de 10 segundos, dependendo da velocidade da conexão dousuário.
-* **RNF2.3 - Capacidade de Usuários Concorrentes:** O sistema deve suportar no mínimo 10 usuários ativossimultaneamente sem degradação perceptível do desempenho.
+* **RNF2.1 - Tempo de Resposta:** Ações como login, busca e listagem de documentos não devem exceder 2 segundos.
+* **RNF2.2 - Velocidade de Upload/Download:** O upload e download de arquivos de até 10MB deve ser concluído em menos de 10 segundos, dependendo da rede do usuário.
+* **RNF2.3 - Capacidade de Usuários Concorrentes:** O sistema deve suportar no mínimo 10 usuários simultâneos sem degradação de performance.
 
 ***
 
 ### 3. Requisitos de Confiabilidade
-* **RNF3.1 - Disponibilidade do Sistema:** O sistema deve estar disponível e funcional para uso do dia a dia.
-* **RNF3.2 - Integridade dos Dados:** O sistema deve garantir que os metadados dos arquivos e os registros de log nobanco de dados não sejam corrompidos durante as operações de upload, substituição ou exclusão.
-* **RNF3.3 - Tolerância a Falhas:** Em caso de os dados serem corrompidos o deve haver um backup atualizado dosdados.
+* **RNF3.1 - Disponibilidade do Sistema:** O sistema deve permanecer operacional e acessível durante o horário de expediente.
+* **RNF3.2 - Integridade dos Dados:** O sistema deve garantir que os metadados e os logs não sejam corrompidos durante as operações.
+* **RNF3.3 - Tolerância a Falhas:** Devem existir rotinas de backup atualizadas dos dados para recuperação em caso de falhas críticas.
 
 ***
 
 ### 4. Requisitos de Segurança
-* **RNF4.1 - Autenticação Segura:** As senhas dos usuários devem ser armazenadas de forma criptografada.
-* **RNF4.2 - Controle de Acesso:** O sistema deve impor corretamente as permissões de usuário, garantindo queapenas os "Gerentes" possam realizar operações como upload, substituição e exclusão de arquivos.
-* **RNF4.3 - Proteção contra Ameaças Comuns:** O sistema deve ser desenvolvido com medidas de segurança paraprevenir ataques como SQL Injection.
-* **RNF4.4 - Registro de Ações:** Todas as ações críticas (login, falhas de login, uploads, downloads.) devem serregistradas para futuras correções.
+* **RNF4.1 - Autenticação Segura:** As senhas dos usuários devem ser armazenadas de forma criptografada (hashing).
+* **RNF4.2 - Controle de Acesso:** As permissões de usuário devem ser estritamente aplicadas, restringindo ações como upload e exclusão apenas a "Gerentes".
+* **RNF4.3 - Proteção contra Ameaças Comuns:** O sistema deve ser protegido contra vulnerabilidades comuns, como SQL Injection e Cross-Site Scripting (XSS).
+* **RNF4.4 - Registro de Ações:** Todas as ações relevantes (login, falha de login, upload, download, exclusão) devem ser registradas em log para auditoria.
+* **RNF4.5 - Alteração de Senha:** Mensalmente os usuários devem realizar a alteração da senha de acesso ao sistema.
+* **RNF4.6 - Duplo Fator de Verificação:** Para usuários da gerência, a autenticação deve ser realizada utilizando duplo fator de verificação.
 
 ***
 
 ### 5. Requisitos de Manutenibilidade e Escalabilidade
-* **RNF5.1 - Código Limpo e Documentado:** O código-fonte deve ser limpo, bem-estruturado e conter comentáriosclaros para facilitar a compreensão.
-* **RNF5.2 - Arquitetura Modular:** A arquitetura do sistema será modular, permitindo a fácil adição de novasfuncionalidades sem a necessidade de reescrever o sistema inteiro, ou localizar trechos de código entre váriosoutros.
-* **RNF5.3 - Portabilidade:** O sistema deve ser portável para diferentes ambientes de servidor.
-* **RNF5.4 - Escalabilidade Futura:** A arquitetura do banco de dados e a forma de armazenamento dos arquivosdevem ser projetadas para acomodar um aumento significativo no volume de documentos e de usuários nofuturo.
+* **RNF5.1 - Código Limpo e Documentado:** O código-fonte deve ser bem-estruturado e comentado para facilitar futuras manutenções.
+* **RNF5.2 - Arquitetura Modular:** A arquitetura deve ser modular para permitir a adição de novas funcionalidades de forma independente.
+* **RNF5.3 - Portabilidade:** A aplicação deve ser projetada para ser facilmente implantada em diferentes ambientes de servidor.
+* **RNF5.4 - Escalabilidade Futura:** A arquitetura deve ser planejada para suportar um crescimento futuro no volume de documentos e usuários.
 
-***
+## 6. Regras de Negócio
 
-### 6. Descrição completa do caso de uso: Substituir documento
+* **RN01 - Formatos de Arquivo Permitidos:** O sistema só deve aceitar uploads de arquivos com as extensões .pdf, .docx e .txt.
 
-***
+* **RN02 - Restrição de Acesso por Perfil:** Apenas usuários com o perfil "Gerente" podem realizar as operações de upload, substituição e exclusão de documentos. Usuários do "Financeiro" têm permissão apenas para visualização e download.
+* **RN03 - Obrigatoriedade de Log:** Toda ação de upload, download, substituição e exclusão de um documento deve, obrigatoriamente, gerar um registro de log contendo o nome do usuário, a data e a hora da ação.
 
-### 6.1. Nome do Caso de Uso: Substituir Documento
+* **RN04 - Unicidade de Credenciais:** Cada usuário deve possuir um nome de usuário único no sistema.
+
+* **RN05 - Integridade do Histórico:** Ao substituir um documento, o registro original (metadados) deve ser mantido, apenas atualizando o arquivo associado e a data de modificação para preservar o histórico.
+
+
+## 7. Descrição completa do caso de uso: Substituir documento
+
+### 7.1. Nome do Caso de Uso: Substituir Documento
 * ID: UC03
 * Ator Primário: Gerente
 * Nível: Nível de Usuário
 
-### 6.2. Descrição Breve
+### 7.2. Descrição Breve
 Este caso de uso permite que um Gerente autenticado substitua o arquivo de um documento jáexistente no sistema por uma nova versão. O sistema deve atualizar o arquivo, a data de atualização eregistrar a ação, mantendo o histórico e os metadados principais do registro original.
 
-### 6.3. Pré-condições
+### 7.3. Pré-condições
 1. O Gerente deve estar autenticado no sistema.
 2. O documento que será substituído já deve existir no sistema.
 
-### 6.4. Pós-condições
+### 7.4. Pós-condições
 * Sucesso:
   1. O arquivo antigo do documento é substituído pelo novo arquivo no servidor.
   2. A data de upload do documento é atualizada para a data e hora atuais.
@@ -123,7 +148,7 @@ Este caso de uso permite que um Gerente autenticado substitua o arquivo de um do
   1. O sistema não realiza nenhuma alteração no documento original.
   2. O sistema exibe uma mensagem de erro informando o motivo da falha.
 
-### 6.5. Fluxo Principal (Caminho Feliz) 
+### 7.5. Fluxo Principal (Caminho Feliz) 
 
 1. O Gerente inicia a ação de "Substituir" em um documento específico na lista de documentos.
 
@@ -137,44 +162,44 @@ Este caso de uso permite que um Gerente autenticado substitua o arquivo de um do
 
 6. O sistema confirma a substituição exibindo a mensagem: "Documento substituído com sucesso!".
 
-### 6.6. Fluxos de Exceções e Alternativo
+### 7.6. Fluxos de Exceções e Alternativo
 
-* 6A. Arquivo em formato inválido:
+* 7A. Arquivo em formato inválido:
 * No passo 4 do Fluxo Principal, se o Gerente selecionar um arquivo com formato não permitido(ex: .jpg, .zip):
   1. O sistema rejeita o arquivo.
   2. O sistema exibe a mensagem de erro: "Formato de arquivo inválido. Por favor,selecione um arquivo .pdf, .docx ou .txt.".
   3. O caso de uso retorna ao passo 3.
 
-* 6B. Falha no Upload do Arquivo:
+* 7B. Falha no Upload do Arquivo:
 * No passo 5 do Fluxo Principal, se ocorrer um erro de rede ou permissão que impeça o upload:
   1. O sistema interrompe a operação.
   2. O sistema exibe a mensagem de erro: "Ocorreu um erro ao enviar o arquivo. Tentenovamente.".
   3. O caso de uso termina.
 
-* 6C. Documento não encontrado no momento da substituição:
+* 7C. Documento não encontrado no momento da substituição:
 * Se, entre o passo 1 e o 6, outro Gerente excluir o documento:
   1. O sistema não consegue encontrar o registro para atualizar.
   2. O sistema exibe a mensagem de erro: "Este documento não existe mais e não podeser substituído.".
   3. O caso de uso termina.
 
-* 6D. Gerente cancela a operação:
+* 7D. Gerente cancela a operação:
   * A qualquer momento antes de confirmar a substituição, o Gerente pode clicar em "Cancelar".
   * O sistema retorna à tela anterior sem realizar nenhuma alteração.
   * O caso de uso termina.
 
 ***
 
-### 7. Casos de Uso Resumidos:
+### 8. Casos de Uso Resumidos:
 O gerente autenticado pode enviar documentos (.pdf, .docx ou .txt) para o sistema, que os armazena no servidor e registra a ação no log; usuários do setor financeiro e gerentes podem visualizar a lista de documentos disponíveis e solicitar o download, sendo a ação registrada no log; usuários também podem buscar documentos por data de vencimento, data de upload, nome do fornecedor, gerente responsável ou status, e o sistema apresenta os arquivos correspondentes; o gerente pode substituir um documento existente, mantendo o histórico e atualizando o log, ou excluir documentos, com a ação registrada;
 ***
 
-### 8. Modelo de Caso de Uso
+### 9. Modelo de Caso de Uso
 Abaixo temos o modelo de caso de uso do projeto, respeitando as regras de negócio e requisitos funcionais impostos pelogrupo
 
 ![1000015871](https://github.com/user-attachments/assets/02105ee8-09fc-4bb8-8a2c-483d3e70554b)
 
 
-**8.1 Código do plantuml**
+**9.1 Código do plantuml**
 
 ```plantuml
 *Código do plantuml*
@@ -211,20 +236,18 @@ UC_Excluir .> UC_Log : <<include>>
 
 ***
 
-## 9. Modelo de Domínio 
-<img width="1694" height="700" alt="1000015904" src="https://github.com/user-attachments/assets/c5140c8d-18bb-4e32-bd4c-30fc5b030c87" />
-
-
+## 10. Modelo de Domínio 
+<img width="1976" height="1434" alt="Diagrama de Domínio " src="https://github.com/user-attachments/assets/2b09fd3d-dfae-481b-b5f7-447ad6c37b18" />
 
 ***
 
-## 10. Prototipação do sistema
+## 11. Prototipação do sistema
 
-### 10.1 - Página de login
+### 11.1 - Página de login
 ![1000003384](https://github.com/user-attachments/assets/1c0187aa-5620-40ff-9bbc-3f6039a79c27)
 
-### 10.2 - Página inicial
+### 11.2 - Página inicial
 ![1000003387](https://github.com/user-attachments/assets/2b57352c-b6b7-45cf-b255-95f45c4048e4)
 
-### 10.3 - Menu Modal
+### 11.3 - Menu Modal
 ![1000003389](https://github.com/user-attachments/assets/636ae581-eb34-49c4-8073-a0b97af5f325)
