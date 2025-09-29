@@ -237,7 +237,7 @@ UC_Excluir .> UC_Log : <<include>>
 ***
 
 ## 10. Modelo de Domínio 
-<img width="1976" height="1434" alt="Diagrama de Domínio " src="https://github.com/user-attachments/assets/2b09fd3d-dfae-481b-b5f7-447ad6c37b18" />
+<img width="1976" height="900" alt="Diagrama de Domínio " src="https://github.com/user-attachments/assets/2b09fd3d-dfae-481b-b5f7-447ad6c37b18" />
 
 ***
 
