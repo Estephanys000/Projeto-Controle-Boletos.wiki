@@ -239,6 +239,8 @@ UC_Excluir .> UC_Log : <<include>>
 ## 10. Modelo de Domínio 
 <img width="1976" height="900" alt="Diagrama de Domínio " src="https://github.com/user-attachments/assets/2b09fd3d-dfae-481b-b5f7-447ad6c37b18" />
 
+**Descrição:**
+
 ***
 
 ## 11. Prototipação do sistema
@@ -246,8 +248,14 @@ UC_Excluir .> UC_Log : <<include>>
 ### 11.1 - Página de login
 ![1000003384](https://github.com/user-attachments/assets/1c0187aa-5620-40ff-9bbc-3f6039a79c27)
 
+**Descrição:**
+
 ### 11.2 - Página inicial
 ![1000003387](https://github.com/user-attachments/assets/2b57352c-b6b7-45cf-b255-95f45c4048e4)
 
+**Descrição:**
+
 ### 11.3 - Menu Modal
 ![1000003389](https://github.com/user-attachments/assets/636ae581-eb34-49c4-8073-a0b97af5f325)
+
+**Descrição:**
