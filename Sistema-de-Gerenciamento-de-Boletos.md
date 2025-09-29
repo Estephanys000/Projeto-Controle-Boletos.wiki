@@ -239,7 +239,24 @@ UC_Excluir .> UC_Log : <<include>>
 ## 10. Modelo de Domínio 
 <img width="1976" height="800" alt="Diagrama de Domínio " src="https://github.com/user-attachments/assets/2b09fd3d-dfae-481b-b5f7-447ad6c37b18" />
 
-**Descrição:**
+Entidades (Classes)
+1. Usuário
+A classe Usuário representa qualquer pessoa autorizada a interagir com o sistema. Os atributos que a definem são: o nome completo do indivíduo, o login (seu identificador único para acesso, como um e-mail), a senha para autenticação segura e o cargo que define seu nível de permissão ou função (ex: Gerente).
+
+2. Documento
+A classe Documento modela os arquivos gerenciados pela aplicação, como boletos e faturas. Seus atributos incluem: o nome do arquivo (ex: Boleto_marco2025.pdf), o formato (a extensão, como PDF), o caminho que indica sua localização de armazenamento no servidor, a dtUpload (data e hora do carregamento) e o status atual do documento (ex: PAGO, PENDENTE).
+
+3. Log
+A classe Log é crucial para a auditoria do sistema, pois registra todas as ações significativas. É composta por dois atributos principais: a acao, que descreve a operação realizada (ex: "login efetuado" ou "download de boleto"), e a dataHora, que registra o momento exato em que essa ação ocorreu.
+
+Relacionamentos (Associações)
+O sistema define três associações chave:
+
+Gera (Usuário e Log): Este é um relacionamento de um para muitos (1 : *). Um único Usuário pode Gerar muitos registros de Log ao longo do tempo, mas cada registro de Log pertence e está ligado a exatamente um Usuário.
+
+Acessa (Usuário e Documento): Também um relacionamento de um para muitos (1 : *). Um Usuário tem permissão para Acessar (visualizar, baixar) múltiplos Documentos.
+
+Registra (Log e Documento): Esta associação define a rastreabilidade da ação. Um Documento pode ter suas operações (upload, mudança de status, etc.) Registradas em muitos itens de Log (* : 1). No entanto, cada registro de Log é sobre e está associado a exatamente um Documento.
 
 ***
 
@@ -248,14 +265,64 @@ UC_Excluir .> UC_Log : <<include>>
 ### 11.1 - Página de login
 ![1000003384](https://github.com/user-attachments/assets/1c0187aa-5620-40ff-9bbc-3f6039a79c27)
 
-**Descrição:**
+A Página de login tem como objetivo principal permitir que o usuário acesse o sistema de forma segura. Ela exige a autenticação da identidade para que o usuário possa gerenciar suas operações.
+
+Elementos da Tela:
+
+Identificação: Exibe o Logo "Mundo do Enxoval" no topo, garantindo a identidade visual da aplicação. O título "Login" indica a função da página.
+
+Campos de Entrada: Possui dois campos de texto essenciais: "Usuário", onde o usuário insere seu nome ou e-mail de acesso, e "Senha", onde a informação é digitada de forma mascarada para segurança.
+
+Ação: O botão principal é o "ENTRAR", que submete as credenciais inseridas para tentar a autenticação e acesso ao sistema.
+
+
 
 ### 11.2 - Página inicial
 ![1000003387](https://github.com/user-attachments/assets/2b57352c-b6b7-45cf-b255-95f45c4048e4)
 
-**Descrição:**
+Esta tela serve como o dashboard principal para o gerenciamento de boletos. Seu objetivo é permitir ao usuário visualizar, adicionar, filtrar e monitorar o status (pago ou pendente) de todos os seus documentos financeiros.
+
+Elementos da Tela:
+
+Identificação e Navegação: O título indica "Página inicial". No canto superior esquerdo, o Ícone de Menu (Três barras) permite a abertura do menu lateral para navegação entre os módulos do sistema (ver 11.3 - Menu Modal).
+
+Ações Rápidas: Dois botões de ação estão disponíveis para o usuário: "Adicionar Boleto", para carregar novos documentos, e "Filtrar", que abre opções de busca e ordenação por critérios como status ou data.
+
+Tabela de Boletos: A listagem principal é apresentada em uma tabela detalhada. As colunas são:
+
+Nome do Arquivo: O nome do documento PDF.
+
+Status: Indica se o boleto está PAGO ou PENDENTE.
+
+Data de Upload: Data e hora do carregamento do arquivo no sistema.
+
+Gerente: Nome do colaborador responsável pela operação.
+
+Vencimento: Data limite para o pagamento.
+
+Fornecedor: Empresa que emitiu o boleto.
+
+Último Download: Informa quem e quando o boleto foi baixado pela última vez.
+
+Controles: Na parte inferior, os Controles de Paginação com setas para frente e para trás permitem a navegação entre as diferentes páginas da listagem, caso o número de boletos exceda a visualização da tela.
 
 ### 11.3 - Menu Modal
 ![1000003389](https://github.com/user-attachments/assets/636ae581-eb34-49c4-8073-a0b97af5f325)
 
-**Descrição:**
+O Menu Modal tem a finalidade de fornecer um ponto de acesso rápido para a navegação entre os principais módulos do sistema, além de funcionalidades relacionadas ao perfil do usuário. Ele é acionado a partir do ícone de menu na página inicial.
+
+Elementos da Tela:
+
+Fechamento: O Ícone "X" (Fechar) permite que o usuário descarte o menu modal e retorne à tela anterior.
+
+Opções de Navegação: O menu lista os módulos centrais da aplicação:
+
+Boletos: Retorna o usuário à tela de gerenciamento de boletos.
+
+Orçamentos: Leva ao módulo dedicado à gestão de orçamentos.
+
+Gastos: Direciona para o controle e visualização de gastos gerais.
+
+Perfil: Abre a página de configurações e informações da conta do usuário.
+
+Ação de Saída: A opção "Sair" permite que o usuário encerre sua sessão atual (logout) de forma segura.
