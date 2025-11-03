@@ -15,6 +15,8 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
   * **Módulo de Download:** Permite o download dos arquivos armazenados.
   * **Módulo de Registro (Log):** Registra o nome do usuário, a data e a hora de cada ação de upload, download,exclusão e comentários.
 
+***
+
 ## 2. Arquitetura e Tecnologia
 
 * **Tecnologias Utilizadas:**
@@ -31,11 +33,11 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
 * **Fase 4:** Implementação do módulo de registro (log) de ações.
 * **Fase 5:** Testes, revisão e implantação da versão piloto.
 
+***
+
 ## 3. Requisitos
 
-### Requisitos Funcionais
-
-***
+### 3.1 - Requisitos Funcionais
 
 **UC01: Fazer Upload de Documento**
 * **Ator:** Gerente.
@@ -72,31 +74,32 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
 * **Descrição:** O sistema deve registrar o nome do usuário, a data, a hora e a ação realizada (upload, download, exclusão substituição) para cada documento.
 * **Pós-condição:** O sistema deve armazenar essas informações no banco de dados.
 
-## Requisitos não Funcionais (RNFs)
-
 ***
-### 1. Requisitos de Usabilidade
+
+### 3.2 - Requisitos não Funcionais (RNFs)
+
+#### 1. Requisitos de Usabilidade
 * **RNF1.1 - Interface Intuitiva:** A interface deve ser clara e de fácil navegação, permitindo que as tarefas principais sejam executadas com o mínimo de cliques.
 * **RNF1.2 - Mensagens de Erro Claras:** O sistema deve fornecer feedback informativo e amigável em caso de erros, orientando o usuário na correção.
 * **RNF1.3 - Consistência Visual:** Todos os elementos da interface (cores, fontes, layout) devem seguir um padrão consistente em todas as telas.
 
 ***
 
-### 2. Requisitos de Desempenho
+#### 2. Requisitos de Desempenho
 * **RNF2.1 - Tempo de Resposta:** Ações como login, busca e listagem de documentos não devem exceder 2 segundos.
 * **RNF2.2 - Velocidade de Upload/Download:** O upload e download de arquivos de até 10MB deve ser concluído em menos de 10 segundos, dependendo da rede do usuário.
 * **RNF2.3 - Capacidade de Usuários Concorrentes:** O sistema deve suportar no mínimo 10 usuários simultâneos sem degradação de performance.
 
 ***
 
-### 3. Requisitos de Confiabilidade
+#### 3. Requisitos de Confiabilidade
 * **RNF3.1 - Disponibilidade do Sistema:** O sistema deve permanecer operacional e acessível durante o horário de expediente.
 * **RNF3.2 - Integridade dos Dados:** O sistema deve garantir que os metadados e os logs não sejam corrompidos durante as operações.
 * **RNF3.3 - Tolerância a Falhas:** Devem existir rotinas de backup atualizadas dos dados para recuperação em caso de falhas críticas.
 
 ***
 
-### 4. Requisitos de Segurança
+#### 4. Requisitos de Segurança
 * **RNF4.1 - Autenticação Segura:** As senhas dos usuários devem ser armazenadas de forma criptografada (hashing).
 * **RNF4.2 - Controle de Acesso:** As permissões de usuário devem ser estritamente aplicadas, restringindo ações como upload e exclusão apenas a "Gerentes".
 * **RNF4.3 - Proteção contra Ameaças Comuns:** O sistema deve ser protegido contra vulnerabilidades comuns, como SQL Injection e Cross-Site Scripting (XSS).
@@ -106,11 +109,13 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
 
 ***
 
-### 5. Requisitos de Manutenibilidade e Escalabilidade
+#### 5. Requisitos de Manutenibilidade e Escalabilidade
 * **RNF5.1 - Código Limpo e Documentado:** O código-fonte deve ser bem-estruturado e comentado para facilitar futuras manutenções.
 * **RNF5.2 - Arquitetura Modular:** A arquitetura deve ser modular para permitir a adição de novas funcionalidades de forma independente.
 * **RNF5.3 - Portabilidade:** A aplicação deve ser projetada para ser facilmente implantada em diferentes ambientes de servidor.
 * **RNF5.4 - Escalabilidade Futura:** A arquitetura deve ser planejada para suportar um crescimento futuro no volume de documentos e usuários.
+
+***
 
 ## 6. Regras de Negócio
 
@@ -123,6 +128,7 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
 
 * **RN05 - Integridade do Histórico:** Ao substituir um documento, o registro original (metadados) deve ser mantido, apenas atualizando o arquivo associado e a data de modificação para preservar o histórico.
 
+***
 
 ## 7. Descrição completa do caso de uso: Substituir documento
 
@@ -189,11 +195,11 @@ Este caso de uso permite que um Gerente autenticado substitua o arquivo de um do
 
 ***
 
-### 8. Casos de Uso Resumidos:
+## 8. Casos de Uso Resumidos:
 O gerente autenticado pode enviar documentos (.pdf, .docx ou .txt) para o sistema, que os armazena no servidor e registra a ação no log; usuários do setor financeiro e gerentes podem visualizar a lista de documentos disponíveis e solicitar o download, sendo a ação registrada no log; usuários também podem buscar documentos por data de vencimento, data de upload, nome do fornecedor, gerente responsável ou status, e o sistema apresenta os arquivos correspondentes; o gerente pode substituir um documento existente, mantendo o histórico e atualizando o log, ou excluir documentos, com a ação registrada;
 ***
 
-### 9. Modelo de Caso de Uso
+## 9. Modelo de Caso de Uso
 Abaixo temos o modelo de caso de uso do projeto, respeitando as regras de negócio e requisitos funcionais impostos pelogrupo
 
 ![1000015871](https://github.com/user-attachments/assets/02105ee8-09fc-4bb8-8a2c-483d3e70554b)
@@ -326,3 +332,58 @@ Gastos: Direciona para o controle e visualização de gastos gerais.
 Perfil: Abre a página de configurações e informações da conta do usuário.
 
 Ação de Saída: A opção "Sair" permite que o usuário encerre sua sessão atual (logout) de forma segura.
+
+***
+## 12 - Modelos de interação com aplicação de padrões GRASP
+
+![diagrama de sequência](https://github.com/user-attachments/assets/87b64024-91a1-419f-95b1-1d28728d100c)
+
+### 12.1 - Análise do Diagrama de Sequência (GRASP)
+
+Esta seção descreve a aplicação dos padrões GRASP no diagrama de sequência do caso de uso **Fazer Upload de Documento**. O design da interação foi projetado para seguir princípios que garantem um software de alta coesão e baixo acoplamento.
+
+#### Resumo do Fluxo
+
+O diagrama de sequência ilustra o fluxo que ocorre após o `Gerente` interagir com a `:Tela de Upload`:
+
+1.  A `:Tela de Upload` envia a requisição para o `:UploadController`, que atua como ponto de entrada para o back-end.
+2.  O `:UploadController` coordena o processo, delegando as responsabilidades para classes de serviço especializadas:
+    * Primeiro, ele pede ao `:DocumentoService` para validar as regras do arquivo.
+    * Em seguida, solicita ao `:Sistema de Arquivos` que salve o arquivo fisicamente.
+    * Recebe o caminho do arquivo salvo e o usa para pedir ao `:DocumentoService` que crie a entidade no banco de dados.
+3.  O `:DocumentoService` delega a persistência real ao `:DocumentoRepository`.
+4.  Após o documento ser salvo no banco, o `:UploadController` solicita ao `:LogService` que registre a operação de upload.
+5.  Finalmente, o `:UploadController` retorna uma resposta de sucesso para a `:Tela de Upload`.
+
+### 12.2 - Descrição da Aplicação dos Padrões GRASP
+
+O design do diagrama aplica os seguintes padrões GRASP para distribuir responsabilidades de forma eficiente:
+
+#### 1. Padrão: Controlador (Controller)
+
+* **Como foi aplicado:** O objeto `:UploadController` é a encarnação do padrão Controlador. Ele é o primeiro objeto da camada de lógica a receber uma requisição vinda da camada de apresentação (`:Tela de Upload`).
+* **Motivo da utilização:** Este padrão é usado para desacoplar a interface do usuário da lógica de negócio. A `:Tela de Upload` não sabe (e não precisa saber) como um documento é validado, salvo em disco ou registrado no banco de dados. Ela apenas delega a ação ao controlador, que coordena os especialistas para realizar o trabalho.
+
+#### 2. Padrão: Fabricação (Invenção Pura)
+
+* **Como foi aplicado:** Classes como `:UploadController`, `:DocumentoService`, `:DocumentoRepository` e `:LogService` são "Invenções Puras". Elas não representam conceitos do Modelo de Domínio (como `Documento` ou `Usuário`), mas foram "fabricadas" para agrupar responsabilidades de negócio.
+* **Motivo da utilização:** Este padrão é a base para se atingir Alta Coesão e Baixo Acoplamento. Em vez de colocar a lógica de "salvar no banco" dentro da própria classe `Documento` (o que a tornaria complexa e acoplada à tecnologia de persistência), cria-se uma classe especialista, o `:DocumentoRepository`, unicamente para isso.
+
+#### 3. Padrão: Alta Coesão (High Cohesion)
+
+* **Como foi aplicado:** O design promove alta coesão ao garantir que cada classe tenha um conjunto de responsabilidades pequeno e focado:
+    * `:DocumentoRepository` só se preocupa com a persistência de dados.
+    * `:LogService` só se preocupa em registrar logs.
+    * `:Sistema de Arquivos` só se preocupa em gravar bytes em disco.
+    * `:UploadController` só se preocupa em *coordenar* o fluxo do caso de uso.
+* **Motivo da utilização:** Classes coesas são mais fáceis de entender, manter e reutilizar. Se a regra de log mudar, apenas o `:LogService` precisa ser alterado, sem impactar os outros componentes.
+
+#### 4. Padrão: Baixo Acoplamento (Low Coupling)
+
+* **Como foi aplicado:** Este padrão é um dos principais benefícios deste design. O `Controlador` desacopla a `Tela` dos serviços. Mais importante, o `Controlador` também gerencia o acoplamento entre os diferentes serviços de negócio. Note que o `:DocumentoService` não tem conhecimento sobre o `:LogService` ou o `:Sistema de Arquivos`.
+* **Motivo da utilização:** Ao centralizar a coordenação no controlador, os serviços (como `:DocumentoService` e `:LogService`) permanecem independentes. Isso simplifica a manutenção e a evolução do sistema, pois as dependências entre os componentes são minimizadas.
+
+#### 5. Padrão: Especialista na Informação (Information Expert)
+
+* **Como foi aplicado:** Este princípio justifica *como* as responsabilidades foram delegadas. A responsabilidade de salvar a entidade `Documento` foi para o `:DocumentoRepository`, que é o especialista em acesso ao banco de dados. A responsabilidade de salvar o arquivo físico foi para o `:Sistema de Arquivos`, o especialista em operações de disco.
+* **Motivo da utilização:** As responsabilidades são atribuídas às classes que possuem a informação ou a capacidade necessária para executá-las. O `:UploadController` não é especialista em SQL ou em I/O de disco, então ele delega essas tarefas para os especialistas corretos.
