@@ -2,11 +2,11 @@
 
 ## 1. Visão Geral
 
-O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organizar documentos (pdf, docx, txt), o focoprincipal do software é um sistema para fazer upload e download de arquivos, registrar quem usou o sistema com nomedo usuário e data e hora. A aplicação vai ser desenvolvida como um projeto piloto, para futuras alterações, melhorias eimplementações de novas funções.
+O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organizar documentos (pdf, docx, txt), o foco principal do software é um sistema para fazer upload e download de arquivos, registrar quem usou o sistema com nome do usuário e data e hora. A aplicação vai ser desenvolvida como um projeto piloto, para futuras alterações, melhorias e implementações de novas funções.
 
 ### 1.2 Público-Alvo e Propósito
-* **Público-Alvo:** Inicialmente, a equipe de gerentes e o setor financeiro. O documento também deve ser acessívelpara futuros colaboradores que possam se juntar ao projeto.
-* **Objetivo Principal:** Servir como um guia técnico detalhado para a equipe de desenvolvimento e para futuroscolaboradores. A documentação será um manual de onboarding para aqueles que precisarem realizar melhoriasou atualizações no sistema.
+* **Público-Alvo:** Inicialmente, a equipe de gerentes e o setor financeiro. O documento também deve ser acessível para futuros colaboradores que possam se juntar ao projeto.
+* **Objetivo Principal:** Servir como um guia técnico detalhado para a equipe de desenvolvimento e para futuros colaboradores. A documentação será um manual de onboarding para aqueles que precisarem realizar melhorias ou atualizações no sistema.
 
 ### 1.3 Escopo do Projeto
 * **Entregáveis Principais:** Uma aplicação web para gestão de documentos, com as seguintes funcionalidades:
