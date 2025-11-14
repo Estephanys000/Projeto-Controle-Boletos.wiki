@@ -24,7 +24,7 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
   * **Front-end:** HTML5, CSS, JavaScript
   * **Back-end:** Java com Spring Boot
   * **Banco de Dados:** Postgresql
-* **Estrutura da Arquitetura:** O sistema segue um modelo cliente-servidor. O front-end se comunicará com oback-end que irá processar e retornar os dados através de endpoints. O banco de dados Postgresql armazenará osregistros de uso e os metadados dos arquivos. Os arquivos em si serão salvos em um diretório no servidor local
+* **Estrutura da Arquitetura:** O sistema segue um modelo cliente-servidor. O front-end se comunicará com o back-end que irá processar e retornar os dados através de endpoints. O banco de dados Postgresql armazenará os registros de uso e os metadados dos arquivos. Os arquivos em si serão salvos em um diretório no servidor local
 
 ### 2.1 Marcos e Prazos
 * **Fase 1:** Prototipação e design da interface.
