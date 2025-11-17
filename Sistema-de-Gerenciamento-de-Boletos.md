@@ -387,3 +387,27 @@ O design do diagrama aplica os seguintes padrões GRASP para distribuir responsa
 
 * **Como foi aplicado:** Este princípio justifica *como* as responsabilidades foram delegadas. A responsabilidade de salvar a entidade `Documento` foi para o `:DocumentoRepository`, que é o especialista em acesso ao banco de dados. A responsabilidade de salvar o arquivo físico foi para o `:Sistema de Arquivos`, o especialista em operações de disco.
 * **Motivo da utilização:** As responsabilidades são atribuídas às classes que possuem a informação ou a capacidade necessária para executá-las. O `:UploadController` não é especialista em SQL ou em I/O de disco, então ele delega essas tarefas para os especialistas corretos.
+
+### Descrição do diagrama de Componentes
+
+### Componente Interface Web
+Representa a interface pela qual o usuário interage.
+
+### Componente gerenciaValidaEAutenticaContas
+Camada intermediária entre a **Interface Web** e os serviços e Responsável por validar contas, autenticar usuários e registrar login/logoff no banco de dados (via **Registradora**).
+Expõe endpoints como: `/login`, `/upload`, `/download`, `/logs`.
+
+### Componente ManipuladorDeDocumentos
+Responsável por receber uploads, enviar downloads e validar tipos de arquivos.
+Registrar ações no banco de dados (via **Registradora**).
+
+### Componente Registradora
+Acessa o banco de dados para registrar: usuário, data, hora e ação feita pelo usuário e buscar documentos cadastrados.
+
+### Componente SGBD
+Armazena:
+*   usuários
+*   documentos
+*   logs
+
+![Imagem do WhatsApp de 2025-11-16 à(s) 00 04 53_1053b80d](https://github.com/user-attachments/assets/c67c821c-e2a3-4a4c-9f1e-9040fd9512f5)
