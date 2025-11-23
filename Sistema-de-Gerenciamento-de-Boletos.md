@@ -40,6 +40,10 @@ O diagrama de pacotes a seguir ilustra a organização lógica do *back-end* em 
 
 <img width="4621" height="1350" alt="Untitled diagram-2025-11-23-201720" src="https://github.com/user-attachments/assets/727eb088-16df-4587-afc0-791afb671987" />
 
+A seguir a representação UML do mesmo diagrma
+
+<img width="661" height="541" alt="digrama de pacote" src="https://github.com/user-attachments/assets/e16a4750-821d-499b-be85-121fccecd8d1" />
+
 ### Detalhamento das Camadas
 
 | Camada | Componentes Principais | Responsabilidades no Projeto |
