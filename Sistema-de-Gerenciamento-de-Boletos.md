@@ -38,7 +38,7 @@ A Arquitetura em Camadas organiza o código em grupos horizontais, onde cada cam
 
 O diagrama de pacotes a seguir ilustra a organização lógica do *back-end* em Java com Spring Boot, detalhando as cinco camadas principais e suas interações.
 
-<img width="1200" height="500" alt="Untitled diagram-2025-11-23-201720" src="https://github.com/user-attachments/assets/727eb088-16df-4587-afc0-791afb671987" />
+<img width="1100" height="350" alt="Untitled diagram-2025-11-23-201720" src="https://github.com/user-attachments/assets/727eb088-16df-4587-afc0-791afb671987" />
 
 A seguir a representação UML do mesmo diagrma
 
