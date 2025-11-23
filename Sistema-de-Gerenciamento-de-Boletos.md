@@ -17,23 +17,51 @@ O projeto a ser desenvolvido é uma aplicação web que visa gerenciar e organiz
 
 ***
 
-## 2. Arquitetura e Tecnologia
+# 2. Arquitetura e Tecnologia
 
-* **Tecnologias Utilizadas:**
+## 2.1 Arquitetura do Sistema: Abordagem em Camadas 
 
-  * **Front-end:** HTML5, CSS, JavaScript
-  * **Back-end:** Java com Spring Boot
-  * **Banco de Dados:** Postgresql
-* **Estrutura da Arquitetura:** O sistema segue um modelo cliente-servidor. O front-end se comunicará com o back-end que irá processar e retornar os dados através de endpoints. O banco de dados Postgresql armazenará os registros de uso e os metadados dos arquivos. Os arquivos em si serão salvos em um diretório no servidor local
+A arquitetura do projeto "Sistema de Gerenciamento de Boletos" adota o padrão **Arquitetura em Camadas**. Que exige **separação de responsabilidades**, **manutenibilidade** e **escalabilidade** controlada, conforme estabelecido nos Requisitos Não Funcionais (RNF5.2).
 
-### 2.1 Marcos e Prazos
-* **Fase 1:** Prototipação e design da interface.
-* **Fase 2:** Implementação do módulo de autenticação de usuários.
-* **Fase 3:** Desenvolvimento do módulo de upload, download e edição de documentos.
-* **Fase 4:** Implementação do módulo de registro (log) de ações.
-* **Fase 5:** Testes, revisão e implantação da versão piloto.
+### Conceito e Justificativa
 
-***
+A Arquitetura em Camadas organiza o código em grupos horizontais, onde cada camada tem uma responsabilidade específica e só pode se comunicar com a camada imediatamente abaixo. Isso cria um fluxo de controle bem definido, que simplifica o desenvolvimento e a manutenção.
+
+| Benefício Conceitual | Justificativa para o Projeto |
+| :--- | :--- |
+| **Separação de Responsabilidades** | Cada módulo (Autenticação, Upload, Log) é isolado em sua camada funcional, facilitando a compreensão e o desenvolvimento paralelo. |
+| **Manutenibilidade (RNF5.1)** | Alterações em uma camada (ex: mudar o banco de dados na Persistência) não afetam as camadas superiores (Serviço e Apresentação), garantindo que o código seja limpo e fácil de manter. |
+| **Testabilidade** | A lógica de negócio (Camada de Serviço) pode ser testada isoladamente, sem a necessidade de carregar a interface ou o banco de dados. |
+| **Escalabilidade (RNF5.4)** | Embora seja um monólito, a separação lógica permite que, no futuro, a Camada de Serviço seja isolada em um microsserviço, se o crescimento exigir. |
+
+### Estrutura Técnica: O Diagrama de Pacotes
+
+O diagrama de pacotes a seguir ilustra a organização lógica do *back-end* em Java com Spring Boot, detalhando as cinco camadas principais e suas interações.
+
+<img width="4621" height="1350" alt="Untitled diagram-2025-11-23-201720" src="https://github.com/user-attachments/assets/727eb088-16df-4587-afc0-791afb671987" />
+
+### Detalhamento das Camadas
+
+| Camada | Componentes Principais | Responsabilidades no Projeto |
+| :--- | :--- | :--- |
+| **1. Apresentação** | Controladores REST (Spring MVC), Interface do Usuário (Front-end). | Recebe requisições HTTP (Upload, Download, Busca), valida dados de entrada e retorna respostas (JSON/HTML). Lida com a **Autenticação (UC06)** e aplica o **Controle de Acesso (RNF4.2)** inicial. |
+| **2. Serviço** | Serviços de Negócio (Classes `@Service`). | Contém a **Lógica de Negócio** (ex: processar o Upload, buscar documentos, substituir). Orquestra transações, garantindo a integridade dos dados (RNF3.2). É o ponto central para a aplicação das **Regras de Negócio (RN01, RN02)**. |
+| **3. Persistência** | Repositórios (Spring Data JPA), Mapeamento Objeto-Relacional. | Responsável por traduzir as operações de negócio em comandos SQL para o **PostgreSQL**. Lida com o armazenamento e recuperação dos metadados dos documentos e dos registros de log (UC07). |
+| **4. Domínio** | Entidades (Documento, Usuário, Log), Regras de Domínio. | Representa o modelo de dados e as regras que são intrínsecas ao negócio. Ex: A entidade `Documento` deve conter a lógica para verificar se o formato é permitido (RN01). |
+| **5. Infraestrutura** | Configuração de Segurança, Serviço de Armazenamento de Arquivos, Configuração do Banco de Dados. | Lida com aspectos técnicos externos. O **Serviço de Armazenamento de Arquivos** é crucial para o **Upload (UC01)** e **Download (UC02)**, salvando os arquivos no diretório local do servidor, conforme a descrição da arquitetura. A **Configuração de Segurança** garante a **Autenticação Segura (RNF4.1)** e o **Duplo Fator (RNF4.6)**. |
+
+### 2.2 Tecnologias Utilizadas
+
+O projeto garante a performance e a manutenibilidade:
+
+| Categoria | Tecnologia | Função no Sistema |
+| :--- | :--- | :--- |
+| **Front-end** | HTML5, CSS, JavaScript | Criação da interface de usuário intuitiva (RNF1.1) e comunicação com o Back-end via requisições HTTP. |
+| **Back-end** | Java com Spring Boot | Desenvolvimento da Camada de Serviço e Apresentação (Controladores REST). Escolha que favorece a **Arquitetura Modular (RNF5.2)** e a **Portabilidade (RNF5.3)**. |
+| **Banco de Dados** | PostgreSQL | Armazenamento dos metadados dos boletos, informações de usuário e o **Log de Atividades (UC07)**. |
+| **Armazenamento** | Diretório Local do Servidor | Local físico onde os arquivos (`.pdf`, `.docx`, `.txt`) são salvos, gerenciado pela Camada de Infraestrutura. |
+
+O modelo de arquitetura apresenteado facilita manutenções e futuras melhorias e adições que o projeto pode precisar.
 
 ## 3. Requisitos
 
